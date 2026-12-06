@@ -14,9 +14,9 @@ from callaudit.report import build_report_data, write_reports
 def cmd_generate(args: argparse.Namespace) -> int:
     out_dir = Path(args.out)
     calls_path = out_dir / "calls.jsonl"
-    truth_path = out_dir / "truth.jsonl"
-    generate_dataset(calls_path, truth_path, count=args.count, seed=args.seed, pool=args.pool)
-    print(f"generated {args.count} calls -> {calls_path}")
+    labels_path = out_dir / "labels.jsonl"
+    generate_dataset(calls_path, labels_path, count=args.count, seed=args.seed, pool=args.pool)
+    print(f"generated {args.count} calls -> {calls_path} (labels -> {labels_path})")
     return 0
 
 
@@ -41,6 +41,14 @@ def cmd_audit(args: argparse.Namespace) -> int:
         for r in summary.results
     ]
     (out_dir / "results.json").write_text(json.dumps(results_out, indent=2), encoding="utf-8")
+    if args.print_violations:
+        for r in summary.results:
+            if not r.violations:
+                print(f"{r.call_id}: CLEAN")
+                continue
+            for v in r.violations:
+                turn_str = str(v.turn_index) if v.turn_index is not None else "-"
+                print(f"{r.call_id} | {v.rule_id} | turn={turn_str} | evidence={v.evidence_redacted}")
     print(
         f"audited={summary.valid_calls} malformed={len(summary.malformed_calls)} "
         f"violations={report_data['totals']['total_violations']} "
@@ -54,14 +62,14 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     calls_path = out_dir / "holdout_calls.jsonl"
-    truth_path = out_dir / "holdout_truth.jsonl"
+    labels_path = out_dir / "holdout_labels.jsonl"
     db_path = out_dir / "holdout_audit.db"
     if db_path.exists():
         db_path.unlink()
 
-    generate_dataset(calls_path, truth_path, count=args.count, seed=args.seed, pool="holdout")
+    generate_dataset(calls_path, labels_path, count=args.count, seed=args.seed, pool="holdout")
     summary = run_pipeline(calls_path, db_path=db_path, workers=args.workers)
-    metrics = evaluate_predictions(summary, truth_path)
+    metrics = evaluate_predictions(summary, labels_path)
     report_data = build_report_data(summary, seed=args.seed, eval_metrics=metrics)
     write_reports(report_data, out_dir)
     (out_dir / "eval.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
@@ -79,12 +87,12 @@ def cmd_bench(args: argparse.Namespace) -> int:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     calls_path = out_dir / "bench_calls.jsonl"
-    truth_path = out_dir / "bench_truth.jsonl"
+    labels_path = out_dir / "bench_labels.jsonl"
     db_path = out_dir / "bench_audit.db"
     if db_path.exists():
         db_path.unlink()
 
-    generate_dataset(calls_path, truth_path, count=args.count, seed=args.seed, pool="design")
+    generate_dataset(calls_path, labels_path, count=args.count, seed=args.seed, pool="design")
     workers = args.workers or min(4, os.cpu_count() or 1)
     summary = run_pipeline(calls_path, db_path=db_path, workers=workers)
     report_data = build_report_data(summary, seed=args.seed)
@@ -122,6 +130,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_aud.add_argument("--out", required=True)
     p_aud.add_argument("--db", default=None)
     p_aud.add_argument("--workers", type=int, default=1)
+    p_aud.add_argument("--print-violations", action="store_true")
     p_aud.set_defaults(func=cmd_audit)
 
     p_eval = sub.add_parser("evaluate")

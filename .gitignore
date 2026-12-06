@@ -6,6 +6,7 @@ SUBMIT.local.txt
 # Large results and generated datasets
 results/*.large
 results/sample/
+results/demo/
 results/**/*.jsonl
 results/**/*.db
 results/**/*.db-wal

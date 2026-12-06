@@ -2,7 +2,7 @@ IMAGE := callaudit:local
 PYTHON := python3
 PYTHONPATH := src
 
-.PHONY: run run-local test bench evaluate clean
+.PHONY: run run-local test demo bench evaluate clean
 
 run:
 	docker build -t $(IMAGE) .
@@ -13,6 +13,9 @@ run-local:
 
 test:
 	PYTHONPATH=$(PYTHONPATH) pytest -q
+
+demo:
+	PYTHONPATH=$(PYTHONPATH) $(PYTHON) -m callaudit.cli audit --input tests/live_demo/calls.jsonl --out results/demo --print-violations
 
 bench:
 	PYTHONPATH=$(PYTHONPATH) $(PYTHON) -m callaudit.cli bench --count 100000 --out results/bench

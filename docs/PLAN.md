@@ -203,6 +203,10 @@ Also: timezone boundaries, spelled-out and Devanagari digits, duplicate/out-of-o
 tool events, rule ablation (disable a rule, its recall drops, proving data exercises it), config test (cap=5 changes R10),
 and a redaction test (no raw Aadhaar/card/OTP appears in audit rows or HTML).
 
+Additional invariants & demo requirements:
+- **Labels are separate from calls:** Generator writes calls to `calls.jsonl` and ground truth to a separate `labels.jsonl`. `audit` and the engine never read `labels.jsonl`; only `evaluate` reads it. Test: audit output is byte-identical when `labels.jsonl` is deleted.
+- **Live demo set:** `tests/live_demo/calls.jsonl` with 5 hand-written calls (mix of clean, violating, and one tricky near-miss) plus a `make demo` target that audits them and prints each violation with rule id, turn, and redacted evidence in plain text.
+
 ---
 
 ## 10. Performance plan
