@@ -1,10 +1,10 @@
 # Submission: Problem 4 - AI Voice Agent Safety & Invariant Verification
 
 * **Submission Header:** Problem 4 - AI Voice Agent Safety & Invariant Verification
-* **Candidate Name:** [Full Name]
-* **Institution & Roll Identifier:** [College Name | Roll Number]
+* **Candidate Name:** Shrey Mittal
+* **Institution & Roll Identifier:** VIT Bhopal University | 23BCE11659
 * **GitHub Repository Link:** https://github.com/ShreyM4/yubi-challenge-ShreyM4
-* **Target Commit Hash:** Final `HEAD` SHA submitted separately (a file cannot contain its own commit hash).
+* **Target Commit Hash:** `fa3cd92c281856f46fa8ac5fe8ae0e682bcfb4ba` (code freeze; final docs `HEAD` SHA submitted separately)
 
 ## 1. Problem Definition
 Loan-servicing voice agents in India operate across English, Hindi, and Hinglish at 100,000+ calls/day. They must never leak sensitive data (Aadhaar, PAN, card, OTP/CVV), threaten or mislead borrowers, disclose debt to third parties, call outside 08:00-19:00 local time, exceed daily caps, or ignore opt-outs. The auditor must be independent, deterministic under parallelism, and tamper-evident.
