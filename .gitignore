@@ -1,0 +1,25 @@
+# Local working files (never commit)
+progress.local.md
+DEFENSE_NOTES.md
+SUBMIT.local.txt
+
+# Large results and generated datasets
+results/*.large
+results/bench/
+results/holdout/
+data/generated/
+data/bench_*.jsonl
+data/holdout_*.jsonl
+data/design_*.jsonl
+
+# Runtime state & caches
+*.db
+*.sqlite
+*.sqlite3
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
