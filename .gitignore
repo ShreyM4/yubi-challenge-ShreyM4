@@ -5,6 +5,7 @@ SUBMIT.local.txt
 
 # Large results and generated datasets
 results/*.large
+results/sample/
 results/bench/
 results/holdout/
 data/generated/
