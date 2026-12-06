@@ -6,7 +6,7 @@ PYTHONPATH := src
 
 run:
 	docker build -t $(IMAGE) .
-	docker run --rm -v "$$(pwd)/results:/app/results" $(IMAGE)
+	docker run --rm -v "$(CURDIR)/results:/app/results" $(IMAGE)
 
 run-local:
 	PYTHONPATH=$(PYTHONPATH) $(PYTHON) -m callaudit.cli audit --input data/sample_calls.jsonl --out results/sample
