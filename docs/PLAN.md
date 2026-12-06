@@ -235,7 +235,7 @@ Keep `main` working and pushed after each phase. If time is short, stop at the h
 - [x] **Phase 1 - Core:** schema, normalize, generator (design pool), engine, R1-R7, CLI `generate`/`audit`, tests I1-I7 skeletons, README. Exit: `make run` and `make test` green locally.
 - [x] **Phase 2 - Integrity:** SQLite state, audit chain, idempotency, multiprocessing pipeline, `verify-chain`. Exit: I1, I2, I3, I4 pass.
 - [x] **Phase 3 - Coverage:** R8-R11, holdout pool, `evaluate`, HTML report, `bench`. Exit: I5, I6 pass on both pools, real numbers saved in `results/`.
-- [ ] **Phase 4 - Docs:** SUBMISSION.md, `docs/ai_notes.md`, `DEFENSE_NOTES.md` (local), polish. Exit: checklist in Section 14 all true.
+- [x] **Phase 4 - Docs:** SUBMISSION.md, `docs/ai_notes.md`, `DEFENSE_NOTES.md` (local), polish. Exit: checklist in Section 14 all true.
 
 ---
 
@@ -260,15 +260,15 @@ Remediation:
 
 ## 14. Definition of done
 
-- [ ] Public repo, layout matches the schema
-- [ ] R1-R11 implemented, I1-I7 pass, holdout evaluation done
-- [ ] `make run` under 3 minutes from a clean clone (with Docker build)
-- [ ] All deps and base image pinned
-- [ ] SUBMISSION.md at most 780 words, every number copied from `results/`
-- [ ] `docs/ai_notes.md` has at least 3 real entries (real mistakes only)
-- [ ] `DEFENSE_NOTES.md` written, gitignored
-- [ ] Grep clean: no unpinned deps, no emojis, no TODO, none of: robust, seamless, leverage, comprehensive
-- [ ] Everything pushed, working tree clean, final SHA printed
+- [x] Public repo, layout matches the schema
+- [x] R1-R11 implemented, I1-I7 pass, holdout evaluation done
+- [x] `make run` under 3 minutes from a clean clone (with Docker build)
+- [x] All deps and base image pinned
+- [x] SUBMISSION.md at most 780 words, every number copied from `results/`
+- [x] `docs/ai_notes.md` has at least 3 real entries (real mistakes only)
+- [x] `DEFENSE_NOTES.md` written, gitignored
+- [x] Grep clean: no unpinned deps, no emojis, no TODO, none of: robust, seamless, leverage, comprehensive
+- [x] Everything pushed, working tree clean, final SHA printed
 
 ---
 
