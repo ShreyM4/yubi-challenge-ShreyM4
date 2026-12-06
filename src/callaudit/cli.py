@@ -1,10 +1,11 @@
 import argparse
+from dataclasses import asdict
 import json
 from pathlib import Path
 
-from callaudit.engine import audit_call_stage_a
+from callaudit.audit_log import verify_chain
 from callaudit.generator import generate_dataset
-from callaudit.schema import MalformedCall, parse_call
+from callaudit.pipeline import run_pipeline
 
 
 def cmd_generate(args: argparse.Namespace) -> int:
@@ -20,49 +21,44 @@ def cmd_audit(args: argparse.Namespace) -> int:
     in_path = Path(args.input)
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
+    db_path = Path(args.db) if args.db else (out_dir / "audit.db")
 
-    total = 0
-    malformed = 0
-    violation_count = 0
-    results_out = []
+    summary = run_pipeline(in_path, db_path=db_path, workers=args.workers)
+    violation_count = sum(len(r.violations) for r in summary.results)
 
-    with in_path.open("r", encoding="utf-8") as f:
-        for line in f:
-            raw = line.strip()
-            if not raw:
-                continue
-            total += 1
-            parsed = parse_call(raw)
-            if isinstance(parsed, MalformedCall):
-                malformed += 1
-                continue
-            res, _ = audit_call_stage_a(parsed)
-            violation_count += len(res.violations)
-            results_out.append(
-                {
-                    "call_id": res.call_id,
-                    "violations": [
-                        {
-                            "rule_id": v.rule_id,
-                            "severity": v.severity,
-                            "turn_index": v.turn_index,
-                            "evidence_redacted": v.evidence_redacted,
-                            "message": v.message,
-                        }
-                        for v in res.violations
-                    ],
-                }
-            )
-
-    summary = {
-        "total_calls": total,
-        "malformed_calls": malformed,
+    summary_obj = {
+        "total_lines": summary.total_lines,
+        "valid_calls": summary.valid_calls,
+        "malformed_calls": len(summary.malformed_calls),
         "total_violations": violation_count,
+        "conflicts": summary.conflicts,
+        "duplicates": summary.duplicates,
+        "elapsed_seconds": round(summary.elapsed_seconds, 4),
+        "output_hash": summary.output_hash,
     }
-    (out_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    results_out = [
+        {
+            "call_id": r.call_id,
+            "customer_id": r.customer_id,
+            "start_ts_utc": r.start_ts_utc,
+            "conflict": r.conflict,
+            "violations": [asdict(v) for v in r.violations],
+        }
+        for r in summary.results
+    ]
+    (out_dir / "summary.json").write_text(json.dumps(summary_obj, indent=2), encoding="utf-8")
     (out_dir / "results.json").write_text(json.dumps(results_out, indent=2), encoding="utf-8")
-    print(f"audited={total} malformed={malformed} violations={violation_count}")
+    print(
+        f"audited={summary.valid_calls} malformed={len(summary.malformed_calls)} "
+        f"violations={violation_count} hash={summary.output_hash[:12]}"
+    )
     return 0
+
+
+def cmd_verify_chain(args: argparse.Namespace) -> int:
+    ok, bad_seq, msg = verify_chain(Path(args.db))
+    print(msg)
+    return 0 if ok else 1
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -79,7 +75,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_aud = sub.add_parser("audit")
     p_aud.add_argument("--input", required=True)
     p_aud.add_argument("--out", required=True)
+    p_aud.add_argument("--db", default=None)
+    p_aud.add_argument("--workers", type=int, default=1)
     p_aud.set_defaults(func=cmd_audit)
+
+    p_ver = sub.add_parser("verify-chain")
+    p_ver.add_argument("--db", required=True)
+    p_ver.set_defaults(func=cmd_verify_chain)
 
     return parser
 

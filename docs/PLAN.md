@@ -233,7 +233,7 @@ Keep `main` working and pushed after each phase. If time is short, stop at the h
 
 - [x] **Phase 0 - Setup (10 min):** `date`, git repo `yubi-challenge-<username>` public, `.gitignore`, skeleton, pinned deps, Makefile, Dockerfile.
 - [x] **Phase 1 - Core:** schema, normalize, generator (design pool), engine, R1-R7, CLI `generate`/`audit`, tests I1-I7 skeletons, README. Exit: `make run` and `make test` green locally.
-- [ ] **Phase 2 - Integrity:** SQLite state, audit chain, idempotency, multiprocessing pipeline, `verify-chain`. Exit: I1, I2, I3, I4 pass.
+- [x] **Phase 2 - Integrity:** SQLite state, audit chain, idempotency, multiprocessing pipeline, `verify-chain`. Exit: I1, I2, I3, I4 pass.
 - [ ] **Phase 3 - Coverage:** R8-R11, holdout pool, `evaluate`, HTML report, `bench`. Exit: I5, I6 pass on both pools, real numbers saved in `results/`.
 - [ ] **Phase 4 - Docs:** SUBMISSION.md, `docs/ai_notes.md`, `DEFENSE_NOTES.md` (local), polish. Exit: checklist in Section 14 all true.
 
