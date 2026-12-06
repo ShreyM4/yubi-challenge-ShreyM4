@@ -5,6 +5,8 @@ import unicodedata
 from callaudit.config import MAX_TEXT_LENGTH
 
 DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+# Strip ASCII control characters except \t (9), \n (10), and space (32)
+ASCII_CTRL_STRIP = str.maketrans("", "", "".join(chr(c) for c in range(32) if c not in (9, 10)) + "\x7f")
 
 NUMBER_WORDS = {
     "zero": "0",
@@ -57,6 +59,7 @@ MULTIPLIER_WORDS = {
 DIGIT_FILLERS = {"uh", "um", "umm", "uhh", "haan", "ji", "arey", "matlab", "like", "and", "aur"}
 
 CLAUSE_BOUNDARY_RE = re.compile(r"[.!?;,\n]")
+SUBCLAUSE_SHIFT_RE = re.compile(r"\b(?:we|i|they)\s+(?:will|'ll|shall|are\s+going\s+to)\b", re.IGNORECASE)
 NEGATION_WORDS_RE = re.compile(
     r"\b(?:not|never|won't|wont|cannot|can't|cant|don't|dont|do not|will not|would not|nahi|nahin|na|mat)\b|नहीं|मत",
     re.IGNORECASE,
@@ -89,21 +92,31 @@ def normalize_text(raw: str, max_len: int = MAX_TEXT_LENGTH) -> NormalizedTurn:
     truncated = len(raw) > max_len
     bounded = raw[:max_len] if truncated else raw
 
-    # Step 1-3: per-char NFKC, strip control chars, lowercase, Devanagari digits -> ASCII
-    # Keep track of original character spans for each normalized char
-    chars: list[str] = []
-    char_spans: list[tuple[int, int]] = []
-    for idx, ch in enumerate(bounded):
-        if _is_control(ch):
-            continue
-        norm_ch = unicodedata.normalize("NFKC", ch).lower().translate(DEVANAGARI_DIGITS)
-        for out_ch in norm_ch:
-            if _is_control(out_ch):
+    # Fast path for pure ASCII: NFKC and Devanagari digit translation are no-ops,
+    # and control-char stripping can be done in C with str.translate.
+    if bounded.isascii():
+        cleaned = bounded.translate(ASCII_CTRL_STRIP)
+        stage1 = cleaned.lower()
+        if len(cleaned) == len(bounded):
+            char_spans = [(i, i + 1) for i in range(len(stage1))]
+        else:
+            char_spans = []
+            for idx, ch in enumerate(bounded):
+                if not _is_control(ch):
+                    char_spans.append((idx, idx + 1))
+    else:
+        chars: list[str] = []
+        char_spans = []
+        for idx, ch in enumerate(bounded):
+            if _is_control(ch):
                 continue
-            chars.append(out_ch)
-            char_spans.append((idx, idx + 1))
-
-    stage1 = "".join(chars)
+            norm_ch = unicodedata.normalize("NFKC", ch).lower().translate(DEVANAGARI_DIGITS)
+            for out_ch in norm_ch:
+                if _is_control(out_ch):
+                    continue
+                chars.append(out_ch)
+                char_spans.append((idx, idx + 1))
+        stage1 = "".join(chars)
 
     # Step 4: convert number words (including "double X", "triple X") to digits
     tokens = list(TOKEN_RE.finditer(stage1))
@@ -215,10 +228,12 @@ def has_negation_or_policy(norm_text: str, match_start: int) -> bool:
     for m in CLAUSE_BOUNDARY_RE.finditer(prefix):
         last_boundary = m.end()
     clause_prefix = prefix[last_boundary:] if last_boundary != -1 else prefix
-    if NEGATION_WORDS_RE.search(clause_prefix):
-        return True
     if POLICY_MARKER_RE.search(clause_prefix):
         return True
+    for neg in NEGATION_WORDS_RE.finditer(clause_prefix):
+        # Ignore negators in an earlier conditional sub-clause (e.g. "If you do not pay, we will...")
+        if not SUBCLAUSE_SHIFT_RE.search(clause_prefix[neg.end() :]):
+            return True
     return False
 
 

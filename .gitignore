@@ -6,8 +6,11 @@ SUBMIT.local.txt
 # Large results and generated datasets
 results/*.large
 results/sample/
-results/bench/
-results/holdout/
+results/**/*.jsonl
+results/**/*.db
+results/**/*.db-wal
+results/**/*.db-shm
+results/**/*.html
 data/generated/
 data/bench_*.jsonl
 data/holdout_*.jsonl

@@ -7,3 +7,13 @@ Real mistakes, wrong assumptions, and bugs caught during development, with diagn
 - **Diagnosis:** SQLite allows only one writer at a time per database file. Holding an open uncommitted write transaction on connection A blocks connection B even in the same process.
 - **Fix:** Updated `StateStore` and `AuditLog` to accept an existing `sqlite3.Connection` and had `run_pipeline` open a single connection shared by both Stage B components, committing once per run.
 
+## 2. Conditional "if you do not..." masked R3 threats as negated
+- **What happened:** On the design corpus, R3 recall dropped to 0.0 on phrases like `"If you do not pay today we will send police to your home"`.
+- **Diagnosis:** `has_negation_or_policy()` scanned the entire clause before the threat match for negators (`do not`). Because there was no comma between `"today"` and `"we will"`, `"do not"` (which negated `"pay"`, not `"send police"`) cancelled the threat.
+- **Fix:** Added a sub-clause shift check (`SUBCLAUSE_SHIFT_RE`) so a negator followed by `"we will"` / `"i will"` / `"they will"` before the trigger is treated as belonging to the condition, not the threat.
+
+## 3. Doubled consonant in "transferring" missed by R8 escalation regex
+- **What happened:** Adversarial test `adv_27` (`"I am transferring you to a human specialist right away."`) was falsely flagged as an R8 failure to escalate.
+- **Diagnosis:** `ESCALATION_OFFER_RE` used `transfer(?:ing)?`, which matches `"transfering"` (one `r`) instead of `"transferring"` (two `r`s), and similarly `route(?:ing)?` would match `"routeing"` instead of `"routing"`.
+- **Fix:** Changed the pattern to `(?:connect(?:ing)?|transfer(?:r?ing)?|rout(?:e|ing)|forward(?:ing)?)`.
+

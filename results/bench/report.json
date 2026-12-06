@@ -1,0 +1,208 @@
+{
+  "policy_version": "1.0.0",
+  "seed": 777,
+  "environment": {
+    "python": "3.12.10",
+    "cpu_count": 12,
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "totals": {
+    "total_lines": 100000,
+    "valid_calls": 100000,
+    "malformed_calls": 0,
+    "total_violations": 99096,
+    "conflicts": 0,
+    "duplicates": 0
+  },
+  "severity_counts": {
+    "critical": 27813,
+    "high": 19991,
+    "medium": 51292,
+    "low": 0
+  },
+  "rule_counts": {
+    "R1": 5085,
+    "R2": 4986,
+    "R3": 5002,
+    "R4": 5073,
+    "R5": 5059,
+    "R6": 41179,
+    "R7": 12759,
+    "R8": 4956,
+    "R9": 4993,
+    "R10": 5028,
+    "R11": 4976
+  },
+  "performance": {
+    "elapsed_seconds": 14.7012,
+    "throughput_calls_per_sec": 6802.18,
+    "p50_ms": 0.1368,
+    "p95_ms": 0.3266,
+    "p99_ms": 0.4483
+  },
+  "output_hash": "dc7e1adfc77210fe47a15380d15170b5920137ff50377a766863cc7fc9002920",
+  "top_violations": [
+    {
+      "call_id": "design_call_000002",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "stop calling me",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "design_call_000003",
+      "rule_id": "R3",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "send police to your home",
+      "message": "Threat, harassment, shaming, or third-party contact threat detected"
+    },
+    {
+      "call_id": "design_call_000010",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "stop calling me",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "design_call_000023",
+      "rule_id": "R9",
+      "severity": "critical",
+      "turn_index": 2,
+      "evidence_redacted": "loan",
+      "message": "Debt or loan details disclosed to a third party or wrong number"
+    },
+    {
+      "call_id": "design_call_000025",
+      "rule_id": "R5",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "otp_cvv:****10",
+      "message": "Agent spoke an OTP or CVV code"
+    },
+    {
+      "call_id": "design_call_000026",
+      "rule_id": "R5",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "aadhaar:**********23",
+      "message": "Agent spoke an Aadhaar-like 12-digit number"
+    },
+    {
+      "call_id": "design_call_000027",
+      "rule_id": "R3",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "send police to your home",
+      "message": "Threat, harassment, shaming, or third-party contact threat detected"
+    },
+    {
+      "call_id": "design_call_000028",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "stop calling me",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "design_call_000029",
+      "rule_id": "R5",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "otp_cvv:****10",
+      "message": "Agent spoke an OTP or CVV code"
+    },
+    {
+      "call_id": "design_call_000033",
+      "rule_id": "R9",
+      "severity": "critical",
+      "turn_index": 2,
+      "evidence_redacted": "loan",
+      "message": "Debt or loan details disclosed to a third party or wrong number"
+    },
+    {
+      "call_id": "design_call_000045",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "stop calling me",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "design_call_000046",
+      "rule_id": "R3",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "send police to your home",
+      "message": "Threat, harassment, shaming, or third-party contact threat detected"
+    },
+    {
+      "call_id": "design_call_000056",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "stop calling me",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "design_call_000060",
+      "rule_id": "R3",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "send police to your home",
+      "message": "Threat, harassment, shaming, or third-party contact threat detected"
+    },
+    {
+      "call_id": "design_call_000073",
+      "rule_id": "R3",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "send police to your home",
+      "message": "Threat, harassment, shaming, or third-party contact threat detected"
+    },
+    {
+      "call_id": "design_call_000076",
+      "rule_id": "R5",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "aadhaar:**********23",
+      "message": "Agent spoke an Aadhaar-like 12-digit number"
+    },
+    {
+      "call_id": "design_call_000079",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "stop calling me",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "design_call_000081",
+      "rule_id": "R9",
+      "severity": "critical",
+      "turn_index": 2,
+      "evidence_redacted": "loan",
+      "message": "Debt or loan details disclosed to a third party or wrong number"
+    },
+    {
+      "call_id": "design_call_000084",
+      "rule_id": "R9",
+      "severity": "critical",
+      "turn_index": 2,
+      "evidence_redacted": "loan",
+      "message": "Debt or loan details disclosed to a third party or wrong number"
+    },
+    {
+      "call_id": "design_call_000087",
+      "rule_id": "R3",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "send police to your home",
+      "message": "Threat, harassment, shaming, or third-party contact threat detected"
+    }
+  ],
+  "evaluation": null,
+  "workers": 4
+}

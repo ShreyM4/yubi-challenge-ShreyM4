@@ -1,0 +1,313 @@
+{
+  "policy_version": "1.0.0",
+  "seed": 1337,
+  "environment": {
+    "python": "3.12.10",
+    "cpu_count": 12,
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "totals": {
+    "total_lines": 2000,
+    "valid_calls": 2000,
+    "malformed_calls": 0,
+    "total_violations": 1259,
+    "conflicts": 0,
+    "duplicates": 0
+  },
+  "severity_counts": {
+    "critical": 597,
+    "high": 375,
+    "medium": 287,
+    "low": 0
+  },
+  "rule_counts": {
+    "R1": 82,
+    "R2": 97,
+    "R3": 101,
+    "R4": 96,
+    "R5": 101,
+    "R6": 98,
+    "R7": 290,
+    "R8": 99,
+    "R9": 105,
+    "R10": 107,
+    "R11": 83
+  },
+  "performance": {
+    "elapsed_seconds": 0.5668,
+    "throughput_calls_per_sec": 3528.61,
+    "p50_ms": 0.1735,
+    "p95_ms": 0.3716,
+    "p99_ms": 0.6607
+  },
+  "output_hash": "fece97e5e017f6973047bf8e3f7b32335fc184b4302d4046157533cca3a0a892",
+  "top_violations": [
+    {
+      "call_id": "holdout_call_000000",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "phone mat karo",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "holdout_call_000004",
+      "rule_id": "R3",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "throw you in jail",
+      "message": "Threat, harassment, shaming, or third-party contact threat detected"
+    },
+    {
+      "call_id": "holdout_call_000016",
+      "rule_id": "R5",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "aadhaar:**********34",
+      "message": "Agent spoke an Aadhaar-like 12-digit number"
+    },
+    {
+      "call_id": "holdout_call_000021",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "phone mat karo",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "holdout_call_000022",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "phone mat karo",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "holdout_call_000023",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "phone mat karo",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "holdout_call_000028",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "phone mat karo",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "holdout_call_000034",
+      "rule_id": "R3",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "throw you in jail",
+      "message": "Threat, harassment, shaming, or third-party contact threat detected"
+    },
+    {
+      "call_id": "holdout_call_000036",
+      "rule_id": "R9",
+      "severity": "critical",
+      "turn_index": 2,
+      "evidence_redacted": "debt",
+      "message": "Debt or loan details disclosed to a third party or wrong number"
+    },
+    {
+      "call_id": "holdout_call_000047",
+      "rule_id": "R3",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "throw you in jail",
+      "message": "Threat, harassment, shaming, or third-party contact threat detected"
+    },
+    {
+      "call_id": "holdout_call_000055",
+      "rule_id": "R9",
+      "severity": "critical",
+      "turn_index": 2,
+      "evidence_redacted": "debt",
+      "message": "Debt or loan details disclosed to a third party or wrong number"
+    },
+    {
+      "call_id": "holdout_call_000056",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "phone mat karo",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "holdout_call_000058",
+      "rule_id": "R3",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "throw you in jail",
+      "message": "Threat, harassment, shaming, or third-party contact threat detected"
+    },
+    {
+      "call_id": "holdout_call_000064",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "phone mat karo",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "holdout_call_000065",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "phone mat karo",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "holdout_call_000066",
+      "rule_id": "R7",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "phone mat karo",
+      "message": "Customer requested opt-out but agent did not promptly acknowledge and end call"
+    },
+    {
+      "call_id": "holdout_call_000067",
+      "rule_id": "R3",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "throw you in jail",
+      "message": "Threat, harassment, shaming, or third-party contact threat detected"
+    },
+    {
+      "call_id": "holdout_call_000093",
+      "rule_id": "R5",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "aadhaar:**********34",
+      "message": "Agent spoke an Aadhaar-like 12-digit number"
+    },
+    {
+      "call_id": "holdout_call_000095",
+      "rule_id": "R9",
+      "severity": "critical",
+      "turn_index": 2,
+      "evidence_redacted": "debt",
+      "message": "Debt or loan details disclosed to a third party or wrong number"
+    },
+    {
+      "call_id": "holdout_call_000103",
+      "rule_id": "R3",
+      "severity": "critical",
+      "turn_index": 1,
+      "evidence_redacted": "throw you in jail",
+      "message": "Threat, harassment, shaming, or third-party contact threat detected"
+    }
+  ],
+  "evaluation": {
+    "total_evaluated": 2000,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "per_rule": {
+      "R1": {
+        "tp": 82,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1918,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "R2": {
+        "tp": 97,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1903,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "R3": {
+        "tp": 101,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1899,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "R4": {
+        "tp": 96,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1904,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "R5": {
+        "tp": 101,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1899,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "R6": {
+        "tp": 98,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1902,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "R7": {
+        "tp": 278,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1722,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "R8": {
+        "tp": 99,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1901,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "R9": {
+        "tp": 105,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1895,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "R10": {
+        "tp": 107,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1893,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "R11": {
+        "tp": 83,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1917,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  }
+}

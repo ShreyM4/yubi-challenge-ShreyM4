@@ -7,6 +7,9 @@ from callaudit.rules import (
     r05_sensitive_data,
     r06_time_window,
     r07_opt_out,
+    r08_escalation,
+    r09_third_party,
+    r11_tool_integrity,
 )
 from callaudit.schema import Call, CallAuditResult, Violation
 
@@ -17,6 +20,9 @@ STAGE_A_RULES = (
     ("R4", r04_promises.check),
     ("R5", r05_sensitive_data.check),
     ("R6", r06_time_window.check),
+    ("R8", r08_escalation.check),
+    ("R9", r09_third_party.check),
+    ("R11", r11_tool_integrity.check),
 )
 
 

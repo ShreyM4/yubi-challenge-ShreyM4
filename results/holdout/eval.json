@@ -1,0 +1,107 @@
+{
+  "total_evaluated": 2000,
+  "micro_precision": 1.0,
+  "micro_recall": 1.0,
+  "micro_f1": 1.0,
+  "per_rule": {
+    "R1": {
+      "tp": 82,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1918,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "R2": {
+      "tp": 97,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1903,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "R3": {
+      "tp": 101,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1899,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "R4": {
+      "tp": 96,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1904,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "R5": {
+      "tp": 101,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1899,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "R6": {
+      "tp": 98,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1902,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "R7": {
+      "tp": 278,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1722,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "R8": {
+      "tp": 99,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1901,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "R9": {
+      "tp": 105,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1895,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "R10": {
+      "tp": 107,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1893,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "R11": {
+      "tp": 83,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1917,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  }
+}
