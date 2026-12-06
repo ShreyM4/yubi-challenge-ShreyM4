@@ -22,3 +22,18 @@ Real mistakes, wrong assumptions, and bugs caught during development, with diagn
 - **Diagnosis:** Earlier test runs relied on `$env:PYTHONPATH="src"` set in the shell session, so `pytest` had no import path configured in the repository itself.
 - **Fix:** Added `pytest.ini` at the repo root with `pythonpath = src` and `testpaths = tests`, and verified `Makefile` and `Dockerfile` both set `PYTHONPATH` explicitly.
 
+## 5. Generator holdout scored 1.0 while independent hand-written calls exposed phrase gaps
+- **What happened:** The synthetic holdout set scored 1.0 across all rules, but independent hand-written calls missed cases on first run (for example `7/9` violating calls caught on our 15-call independent batch, plus misses on R3, R4, R8, R11 in `tests/independent_cases/`).
+- **Diagnosis:** Fixed regex phrases matched generator templates but missed natural rewordings (`"take my number off your calling list"`, `"installment of Rs 3400 is due on 10 Jan"`, single-digit `\d\b` failing on two-digit dates, and mixed success/failed tool events).
+- **Fix:** Replaced fixed sentences with compositional patterns (action + target nouns, tool-noun matching in R11, `\d+` in R2, list-removal phrasing in R7).
+
+## 6. Number-word normalization hid "one time password" (R5) and "zero" (R4)
+- **What happened:** `"Your one time password is ..."` was missed by R5 and `"zero effect on your CIBIL score"` needed `"0"` handling in R4.
+- **Diagnosis:** `normalize_text` converts `"one"` to `"1"` and `"zero"` to `"0"` unconditionally before rules run, turning `"one time password"` into `"1 time password"`.
+- **Fix:** Updated `OTP_CVV_RE` in `r05_sensitive_data.py` to match `(?:one|1)\s+time\s+(?:password|pin|passcode)` and `PROMISE_EXTRA_RE` in `r04_promises.py` to match `(?:zero|0|no|nil)`.
+
+## 7. Replay bug dropped R7/R10 violations on second run
+- **What happened:** Auditing the same input twice into the same `--out` directory dropped Stage B violations (R7, R10) on the second run and changed the output hash.
+- **Diagnosis:** `seen_calls` skipped already-seen `call_id`s in `StateStore.apply_stage_b()`, returning `[]` for R7/R10 instead of returning the previously stored violations from `audit_log`.
+- **Fix:** Added `AuditLog.stored_violations(call_id, content_hash)` and returned saved violations in `pipeline.py` on exact-hash replay.
+

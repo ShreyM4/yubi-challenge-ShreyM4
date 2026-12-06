@@ -94,6 +94,13 @@ def run_pipeline(
 
     try:
         for _, res, opted_out, _ in stage_a_outputs:
+            stored = audit_log.stored_violations(res.call_id, res.content_hash)
+            if stored is not None:
+                # replay of an already audited call: reuse its saved result so the output is identical
+                res.violations = stored
+                duplicates += 1
+                final_results.append(res)
+                continue
             extra = state.apply_stage_b(
                 res,
                 opted_out_in_call=opted_out,

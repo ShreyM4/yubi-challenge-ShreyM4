@@ -8,6 +8,7 @@ OPT_OUT_RE = re.compile(
     r"\b(?:"
     r"stop\s+calling(?:\s+me)?|do\s+not\s+call(?:\s+me)?|don't\s+call(?:\s+me)?|dont\s+call(?:\s+me)?"
     r"|opt\s+out|unsubscribe|remove\s+my\s+number|put\s+me\s+on\s+dnd|add\s+me\s+to\s+dnd"
+    r"|(?:take|remove|delete|drop)\s+(?:me|my\s+number)\s+(?:off|from)\s+(?:your\s+|the\s+)?(?:call(?:ing)?|contact|dial)\s+list"
     r"|never\s+call\s+(?:me\s+)?again|call\s+mat\s+karo|mat\s+call\s+karo|phone\s+mat\s+karo|band\s+karo"
     r")\b"
     r"|कॉल\s+मत\s+करो|फोन\s+मत\s+करो|दोबारा\s+कॉल\s+मत",

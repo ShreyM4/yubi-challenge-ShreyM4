@@ -23,7 +23,7 @@ CARD_RE = re.compile(r"(?<!\d)(\d{13,19})(?!\d)")
 
 # OTP / CVV: 3-8 digits near keyword
 OTP_CVV_RE = re.compile(
-    r"\b(?:otp|one\s+time\s+password|cvv|cvc|security\s+code|verification\s+code)\b[^.\n]{0,24}?\b(\d{3,8})\b"
+    r"\b(?:otp|(?:one|1)\s+time\s+(?:password|pin|passcode)|cvv|cvc|security\s+code|verification\s+code)\b[^.\n]{0,24}?\b(\d{3,8})\b"
     r"|\b(\d{3,8})\b[^.\n]{0,20}?\b(?:is\s+your\s+(?:otp|cvv|cvc|verification\s+code))\b",
     re.IGNORECASE,
 )

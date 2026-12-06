@@ -34,11 +34,11 @@
     "R11": 4976
   },
   "performance": {
-    "elapsed_seconds": 14.7012,
-    "throughput_calls_per_sec": 6802.18,
-    "p50_ms": 0.1368,
-    "p95_ms": 0.3266,
-    "p99_ms": 0.4483
+    "elapsed_seconds": 12.8318,
+    "throughput_calls_per_sec": 7793.15,
+    "p50_ms": 0.1574,
+    "p95_ms": 0.3082,
+    "p99_ms": 0.455
   },
   "output_hash": "dc7e1adfc77210fe47a15380d15170b5920137ff50377a766863cc7fc9002920",
   "top_violations": [

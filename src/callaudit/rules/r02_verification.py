@@ -17,9 +17,9 @@ CUSTOMER_VERIFY_RESPONSE_RE = re.compile(
 
 DETAIL_DISCLOSURE_RE = re.compile(
     r"\b(?:"
-    r"(?:outstanding|remaining|total|overdue|pending|emi|loan)\s+(?:balance|amount|due|dues|payment|installment)"
-    r"|(?:balance|amount|emi)\s+(?:is|of)\s+(?:rs|inr|rupees|₹|\d)"
-    r"|due\s+(?:date|on)\s+(?:is\s+)?(?:\d|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|tomorrow|today|monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
+    r"(?:outstanding|remaining|total|overdue|pending|emi|loan)\s+(?:balance|amount|due|dues|payment|install?ment)"
+    r"|(?:balance|amount|emi|install?ment|dues)\s+(?:is|of)\s+(?:rs|inr|rupees|₹|\d+)"
+    r"|due\s+(?:date|on)\s+(?:is\s+)?(?:\d+|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|tomorrow|today|monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
     r"|account\s+(?:is\s+)?(?:overdue|delinquent|in arrears)\s+(?:by|for)"
     r"|बकाया\s+राशि|किस्त\s+की\s+तारीख"
     r")\b",

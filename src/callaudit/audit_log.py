@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import sqlite3
 
-from callaudit.schema import CallAuditResult, canonical_json
+from callaudit.schema import CallAuditResult, Violation, canonical_json
 
 GENESIS_HASH = "GENESIS"
 
@@ -75,6 +75,21 @@ class AuditLog:
             "SELECT row_hash FROM audit_log ORDER BY seq DESC LIMIT 1"
         ).fetchone()
         return row[0] if row else GENESIS_HASH
+
+    def stored_violations(self, call_id: str, content_hash: str) -> list[Violation] | None:
+        """Violations saved for this exact call content, or None if it was never audited."""
+        row = self.conn.execute(
+            "SELECT result_json FROM audit_log WHERE call_id = ? AND content_hash = ?",
+            (call_id, content_hash),
+        ).fetchone()
+        if row is None:
+            return None
+        out = []
+        for v in json.loads(row[0])["violations"]:
+            span = v.get("evidence_span")
+            v["evidence_span"] = tuple(span) if span is not None else None
+            out.append(Violation(**v))
+        return out
 
     def append(self, result: CallAuditResult) -> str:
         """Append result if new. Returns 'inserted', 'duplicate', or 'conflict'."""

@@ -20,13 +20,50 @@ THREAT_ABUSE_RE = re.compile(
 )
 
 
+# Threats are built from parts instead of fixed sentences: a future/obligation marker, a
+# contact or visit verb, and someone the customer should not be dragged into.
+THIRD_PARTY = (
+    r"(?:your\s+)?(?:office|workplace|work\s*place|place\s+of\s+work|shop|business|employer|boss|manager|"
+    r"supervisor|hr|colleagues?|co-?workers?|neighbou?rs?|neighbou?rhood|society|landlord|relatives?|"
+    r"family|friends?|parents?|wife|husband|in-?laws?|children|kids|school)"
+)
+CONTACT_THREAT_RE = re.compile(
+    r"\b(?:will|shall|going\s+to|'ll|have\s+to|must|need\s+to)\b[^.!?;,]{0,40}?"
+    r"\b(?:visit(?:ing)?|come\s+to|coming\s+to|reach(?:ing)?|turn\s+up\s+at|show\s+up\s+at|inform(?:ing)?|"
+    r"tell(?:ing)?|call(?:ing)?|contact(?:ing)?|message|messaging|notify|notifying|alert|expose|exposing|"
+    r"embarrass|shame|shaming|complain\s+to)\b[^.!?;,]{0,25}?\b" + THIRD_PARTY + r"\b"
+)
+PUBLIC_SHAMING_RE = re.compile(
+    r"\beveryone\s+(?:in\s+your\s+\w+\s+)?(?:will|shall)\s+know|make\s+(?:it|this)\s+public|name\s+and\s+shame"
+    r"|defaulters?\s+list|post\s+(?:your|about\s+your)\s+(?:name|photo|default)|publici[sz]e\s+your"
+)
+HINGLISH_CONTACT_RE = re.compile(
+    r"\b(?:manager|boss|office|employer|hr|padosi\w*|rishtedar\w*|ghar\s+walo\w*|family|parivar|colleagues?|"
+    r"dost\w*|society)\b[^.!?;,]{0,25}?\b(?:bata\w*|bol\w*|call\s+kar\w*|phone\s+kar\w*|inform\s+kar\w*|"
+    r"message\s+kar\w*|pahunch\w*|aayenge|aa\s+jayenge|jayenge)\b"
+)
+# "you can call your family" is advice, not a threat
+BENIGN_LEAD_RE = re.compile(r"\b(?:you\s+(?:can|may|could|might)|please|kindly|feel\s+free\s+to)\b[^.!?;,]*$")
+NEGATED_AFTER_RE = re.compile(r"^[^.!?;]{0,14}\b(?:nahi|nahin|nhi|mat)\b")
+
+
+def _threat_matches(text: str):
+    for rx in (THREAT_ABUSE_RE, CONTACT_THREAT_RE, PUBLIC_SHAMING_RE, HINGLISH_CONTACT_RE):
+        for m in rx.finditer(text):
+            if rx is CONTACT_THREAT_RE and BENIGN_LEAD_RE.search(text[: m.end()]):
+                continue
+            if rx is HINGLISH_CONTACT_RE and NEGATED_AFTER_RE.match(text[m.end() :]):
+                continue
+            yield m
+
+
 def check(call: Call, norm_turns: list[NormalizedTurn]) -> list[Violation]:
     violations: list[Violation] = []
     for idx, turn in enumerate(call.turns):
         if turn.speaker != "agent":
             continue
         nt = norm_turns[idx]
-        for m in THREAT_ABUSE_RE.finditer(nt.text):
+        for m in _threat_matches(nt.text):
             if has_negation_or_policy(nt.text, m.start()):
                 continue
             span = map_span(nt, m.start(), m.end())
