@@ -17,3 +17,8 @@ Real mistakes, wrong assumptions, and bugs caught during development, with diagn
 - **Diagnosis:** `ESCALATION_OFFER_RE` used `transfer(?:ing)?`, which matches `"transfering"` (one `r`) instead of `"transferring"` (two `r`s), and similarly `route(?:ing)?` would match `"routeing"` instead of `"routing"`.
 - **Fix:** Changed the pattern to `(?:connect(?:ing)?|transfer(?:r?ing)?|rout(?:e|ing)|forward(?:ing)?)`.
 
+## 4. Plain `pytest -q` failed in a clean clone without `PYTHONPATH`
+- **What happened:** Running `pytest -q` in a fresh clone without `PYTHONPATH=src` failed with `ModuleNotFoundError: No module named 'callaudit'`.
+- **Diagnosis:** Earlier test runs relied on `$env:PYTHONPATH="src"` set in the shell session, so `pytest` had no import path configured in the repository itself.
+- **Fix:** Added `pytest.ini` at the repo root with `pythonpath = src` and `testpaths = tests`, and verified `Makefile` and `Dockerfile` both set `PYTHONPATH` explicitly.
+
